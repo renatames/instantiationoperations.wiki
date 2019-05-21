@@ -1,150 +1,90 @@
 Instantiation Operations
 
-Abstract
-
 Software development organizations continually seek to improve their software development and maintenance processes, since the latter are directly related to the quality of the resulting software products. Software processes are also considered important players for the software development industry, as they orchestrate activities, people and information involved in software development. Using software processes to support software development, involves instantiating concepts from the software process domain into concepts of the software project domain. In this sense, process instantiation bridges the gap between software process and software project, and, if not executed with proper assistance, may increase the distance between them, making it difficult to reconcile them. This technical report introduces a set of instantiation operations such as link, split, and merge, that allow to explicitly map software project and process elements. Instantiation operations aim to foster a smooth transition between process and project, by means of a tracing mechanism that allows the reconciliation of both perspectives. The tracing mechanism creates links between the process and project perspectives, through a structure mapping structure between the elements used to model the software process and the elements used to execute the software projects, reducing the distance between them. In this way, this mapping supports the extraction of knowledge about the processes from the event logs generated during the software development projects.
 
-
-
-
-
-
-
-
-
-Summary
-
-2. Instantiation Operations .............................................…................……..............................…. 7
-    2.1.Detailed Description of Instantiation Operations ………………….………….......................... 12
-	2.1.1. Link Operation ………………………………………………….........…….......................…...... 13
-	2.1.2. Detail Operation ………………..……………………..................….............................….. 15
-	2.1.3. Rename Operation ………………………..............................………………................….. 17
-	2.1.4. Case Operation ………………………....................................…..……….….................... 19
-	2.1.5. Split Operation ………………………..........................................................…............ 21	2.1.6. Split Iteration Operation ……............................…........…........................…......… 23
-	2.1.7. Merge Operation ……………………................................…...……………................... 25	2.1.8. Add Operation ………………………...................................….............……................. 27	2.1.9. Remove Operation …………………….............................……..…………...................…. 29
-	2.1.10. Link Artifact Operation ……………................................…...............................…. 30
-	2.1.11. Link Role Operation ………………...................................……...........…............…... 31
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	
-
-2. Instantiation Operations
+1. Introdução
 
 	We introduce herein a set of instantiation operations to represent the mapping relationship between concepts found at the process perspective, to concepts found at the project perspective, thus allowing process and project reconciliation.
 
+List of Instantiation Operations
 
-Table 1 Instantiation Operations
-Name
-Descritption
-Link 
+**Link Operation**
 
-Establishes a link between one process activity and a single task of the project plan. The task must have the same name as the associated process activity.
-Detail
+_Establishes a link between one process activity and a single task of the project plan. The task must have the same name as the associated process activity._
 
-Establishes a link between one process activity and a single task in the project plan. The task name must be more detailed than the activity name, but with the same meaning. 
-Rename
+**Detail Operation**
 
-Establishes a link between one process activity and a single task in the project plan. The task name must be different from the associated process activity name.
-Case
+_Establishes a link between one process activity and a single task in the project plan. The task name must be more detailed than the activity name, but with the same meaning._ 
+
+**Rename Operation**
+
+_Establishes a link between one process activity and a single task in the project plan. The task name must be different from the associated process activity name._
+
+**Case Operation**
  
-Establishes a link between each activity of a process instance and the tasks in the project plan. Each task name must be more detailed than the activity name. All the tasks will be associated to an instance of the process.
-Split
+_Establishes a link between each activity of a process instance and the tasks in the project plan. Each task name must be more detailed than the activity name. All the tasks will be associated to an instance of the process._
 
-Establishes a link between a process activity and two or more tasks in the project plan.
-Split Iteration
+**Split Operation**
 
-Establishes a link between  a process activity and two or more tasks in the project plan and distribute them across multiple iterations. This operation applies to the situation in which you want to create  two or more tasks in the project plan to one activity foreseen in the defined software process distributed  across multiple iterations.
-Merge
+_Establishes a link between a process activity and two or more tasks in the project plan._
 
-Merges two or more process activities into a single task in the project plan and establishes a link between them.
-Add
+**Split Iteration Operation**
 
-A task in the project plan has no corresponding activity in the process model.
-Remove
+_Establishes a link between  a process activity and two or more tasks in the project plan and distribute them across multiple iterations. This operation applies to the situation in which you want to create  two or more tasks in the project plan to one activity foreseen in the defined software process distributed  across multiple iterations._
 
-A task in the project model has no corresponding activity in the project plan.
-Link Artifact
-Establishes a link between an artifact associated with a process activity and an artifact produced by a task of the project plan. The artifact produced by a task must have the same type as the artifact associated process activity.
-Link Role
-Establishes a link between an role associated with a process activity and an actor responsible by a task of the project plan.
+**Merge Operation**
+
+_Merges two or more process activities into a single task in the project plan and establishes a link between them._
+
+**Add Operation**
+
+_A task in the project plan has no corresponding activity in the process model._
+
+**Remove Operation**
+
+_A task in the project model has no corresponding activity in the project plan._
+
+**Link Artifact Operation**
+
+_Establishes a link between an artifact associated with a process activity and an artifact produced by a task of the project plan. The artifact produced by a task must have the same type as the artifact associated process activity._
+
+**Link Role Operation**
+
+_Establishes a link between an role associated with a process activity and an actor responsible by a task of the project plan._
 	
-	Each operation will be presented in detail below.
+Each operation will be presented in detail below.
 
 
-2.1 Detailed Description of Instantiation Operations
+2. Detailed Description of Instantiation Operations
 
-	We describe the instantiation operations with the following structure, based on the description format of Design Patterns (Gamma et al. (1995)). 
-
-Table 2 Format for Description of each Instantiation Operation
-Name
-[Operation Name]
-Operation
-[Representation of the operation]
-Description
-[What does the operation do?
-What type of problem does it solve?]
-Motivation
-[A scenario that illustrates the problem and how the behavior of each operation solves the problem of the example scenario.]
-Applicability
-[It is intended to describe by means of answers to the following questions:
-What are the situations in which the operation can be applied?
-What are the examples of situations the operation can handle?
-How can you recognize the applicability situations?]
-Participants
-[Explanation of each element of the conceptual model involved in the implementation of the operation.]
-Relationship
-[Type of relationship between participants involved]
-[one for one, one for many and many for one]
-Pseudocode
-[Pseudocode of operation operation.]
-Example
-SIGA-EPCT Project
-[Figure that exemplifies the application of the operation.]
 
 	Each operation is described in detail in the following subsections, using the structure shown in Table 2.
 
-2.1.1 Link Operation
+2.1. Link Operation
 
-Name
+**Name**
 	Link 
 
-Operation
+**Operation**
 	task.createLink(iteration: Iteration, instance: Instance, project: Project, 	processActivity: Activity)
 
-Description
+**Description**
 	Establishes a link between one process activity and a single task of the project plan. The task must have the same name as the associated process activity. 
 
-Motivation
+**Motivation**
 	Software process activities defined for the project are instantiated, but the lack of mapping between the process and the project plan makes it difficult to extract information from the process. Creating tasks with the same name as the corresponding activity, helps reducing the gap. 
 
-Applicability
+**Applicability**
 	This operation applies to the situation in which you want to create a task in the project plan equal to the activity foreseen in the defined software process. In this situation, the foreseen activity meets the needs in its description and purpose. This operation creates a task in the project plan with the same process activity name and records the activity of the reference process.
 
-Participants
+**Participants**
 	Activity:  Software process activity defined for the projecto
 	Task: Project task present in the project plan
 
-Relationship 
+**Relationship** 
 	one to one between Activity and Task.
 
-Pseudocode
+**Pseudocode**
 function task.createLink (iteration: Iteration, instance: Instance, 
 project: Project, processActivity: Activity)
 begin
@@ -159,10 +99,6 @@ begin
     return task
 end
 
-
-Example
-	Project SIGA-EPCT-EPCT
-Figure 1. Example of Link Operation 
 
 2.1.2 Detail Operation
 
