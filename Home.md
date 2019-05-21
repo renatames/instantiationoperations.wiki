@@ -2,9 +2,9 @@ Instantiation Operations
 
 Software development organizations continually seek to improve their software development and maintenance processes, since the latter are directly related to the quality of the resulting software products. Software processes are also considered important players for the software development industry, as they orchestrate activities, people and information involved in software development. Using software processes to support software development, involves instantiating concepts from the software process domain into concepts of the software project domain. In this sense, process instantiation bridges the gap between software process and software project, and, if not executed with proper assistance, may increase the distance between them, making it difficult to reconcile them. This technical report introduces a set of instantiation operations such as link, split, and merge, that allow to explicitly map software project and process elements. Instantiation operations aim to foster a smooth transition between process and project, by means of a tracing mechanism that allows the reconciliation of both perspectives. The tracing mechanism creates links between the process and project perspectives, through a structure mapping structure between the elements used to model the software process and the elements used to execute the software projects, reducing the distance between them. In this way, this mapping supports the extraction of knowledge about the processes from the event logs generated during the software development projects.
 
-1. Introdução
+**1. Introdução**
 
-	We introduce herein a set of instantiation operations to represent the mapping relationship between concepts found at the process perspective, to concepts found at the project perspective, thus allowing process and project reconciliation.
+We introduce herein a set of instantiation operations to represent the mapping relationship between concepts found at the process perspective, to concepts found at the project perspective, thus allowing process and project reconciliation.
 
 List of Instantiation Operations
 
@@ -54,140 +54,149 @@ _Establishes a link between an role associated with a process activity and an ac
 	
 Each operation will be presented in detail below.
 
+**2. Detailed Description of Instantiation Operations**
 
-2. Detailed Description of Instantiation Operations
+Each operation is described in detail in the following subsections.
 
+**2.1. Link Operation**
 
-	Each operation is described in detail in the following subsections, using the structure shown in Table 2.
-
-2.1. Link Operation
-
-**Name**
+**Name:**
 	Link 
 
-**Operation**
-	task.createLink(iteration: Iteration, instance: Instance, project: Project, 	processActivity: Activity)
+**Operation:**
+	task.createLink(iteration: Iteration, instance: Instance, project: Project, processActivity: Activity)
 
-**Description**
+**Description:**
 	Establishes a link between one process activity and a single task of the project plan. The task must have the same name as the associated process activity. 
 
-**Motivation**
+**Motivation:**
 	Software process activities defined for the project are instantiated, but the lack of mapping between the process and the project plan makes it difficult to extract information from the process. Creating tasks with the same name as the corresponding activity, helps reducing the gap. 
 
-**Applicability**
+**Applicability:**
 	This operation applies to the situation in which you want to create a task in the project plan equal to the activity foreseen in the defined software process. In this situation, the foreseen activity meets the needs in its description and purpose. This operation creates a task in the project plan with the same process activity name and records the activity of the reference process.
 
-**Participants**
+**Participants:**
 	Activity:  Software process activity defined for the projecto
 	Task: Project task present in the project plan
 
-**Relationship** 
-	one to one between Activity and Task.
+**Relationship:** 
+	One to one between Activity and Task.
 
-**Pseudocode**
-function task.createLink (iteration: Iteration, instance: Instance, 
-project: Project, processActivity: Activity)
-begin
-    self.iteration = iteration
-    self.instance = instance
-    self.project = project
-    self.processActivity = processActivity
-    self.name = processActivity.name
-    self.defineTask(task_description, task_status,  task_startDateForeseen, 
-    task_startDate, task_endtDateForeseen, task_endDate)
+**Pseudocode:**
 
-    return task
-end
+`function task.createLink (iteration: Iteration, instance: Instance, project: Project, processActivity: Activity)`
 
+`begin`
 
-2.1.2 Detail Operation
+    `self.iteration = iteration`
 
-Name
+    `self.instance = instance`
+
+    `self.project = project`
+
+    `self.processActivity = processActivity`
+
+    `self.name = processActivity.name`
+
+    `self.defineTask(task_description, task_status,  task_startDateForeseen, task_startDate, task_endtDateForeseen, task_endDate)`
+
+    `return task`
+
+`end`
+
+**2.2. Detail Operation**
+
+**Name:**
 	Detail 
 
-Operation
+**Operation:**
 	task.createDetail(iteration: Iteration, instance: Instance, project: Project, 	processActivity: Activity, task_name_detail: String)
  
-Description
+**Description:**
 	Establishes a link between one process activity and a single task in the project plan. The task name must be more detailed than the activity name, but with the same meaning. 
 
-Motivation
+**Motivation:**
 	The activities foreseen in the software process can be defined at a high level, requiring a greater detail in its instantiation in the software project. Creating tasks, with the most detailed activity name, and representing the associated process activity for each project plan task, helps reducing the gap between process and project. 
 
-Applicability
+**Applicability:**
 	This operation applies to the situation in which you want to instantiate an activity of the software process, but in the context of the software project, the task to be created must have the name of the most detailed planned activity. In this situation, the foreseen activity meets the needs in its description and purpose, being necessary a greater detailling. This operation creates a task in the project plan with the name more detailed than the name of the process activity, but with the same meaning, and records the activity of the reference process.
 
-Participants
+**Participants:**
 	Activity: Software process activity defined for the project and 
 	Task: Project task present in the project plan.
 
-Relationship 
+**Relationship:** 
 	One to one between Activity and Task.
 
-Pseudocode
-function task.createLink (iteration: Iteration, instance: Instance, 
-project: Project, processActivity: Activity, task_name_detail: String)
-begin
-    self.iteration = iteration
-    self.instance = instance
-    self.project = project
-    self.processActivity = processActivity
-    self.name = processActivity.name + task_name_detail
-    self.defineTask(task_description, task_status, task_startDateForeseen, 
-    task_startDate, task_endtDateForeseen, task_endDate)
+**Pseudocode:**
 
-    return task
-end
+`function task.createLink (iteration: Iteration, instance: Instance, project: Project, processActivity: Activity, task_name_detail: String)`
 
-Example
-	SIGA-EPCT Project
-Figure 2. Example of Detail Operation 
+`begin`
 
-2.1.3 Rename Operation
+    `self.iteration = iteration`
 
-Name
+    `self.instance = instance`
+
+    `self.project = project`
+
+    `self.processActivity = processActivity`
+
+    `self.name = processActivity.name + task_name_detail`
+
+    `self.defineTask(task_description, task_status, task_startDateForeseen, task_startDate, task_endtDateForeseen, task_endDate)`
+
+    `return task`
+
+`end`
+
+**2.3 Rename Operation**
+
+**Name:**
 	Rename
 
-Operation
+**Operation:**
 	task.createRename(iteration: Iteration, instance: Instance, project: Project, 	processActivity: Activity, task_name: String)
 
-Description
-	Establishes a link between one process activity and a single task in the project plan. The task name must be different from the associated process activity name..
+**Description:**
+	Establishes a link between one process activity and a single task in the project plan. The task name must be different from the associated process activity name.
 
+**Motivation:**
+	The activities foreseen in the software process can be defined at a high level and do not describe specifically what is intended to be accomplished in the project task, and it is necessary to rename them in their instantiation in the software project. Creating tasks, with a different name from the associated activity to fit the project context and representing the associated process activity for each project plan task, helps reducing the gap between process and project.
 
-Motivation
-	The activities foreseen in the software process can be defined at a high level and do not describe specifically what is intended to be accomplished in the project task, and it is necessary to rename them in their instantiation in the software project. Creating tasks, with a different name from the associated activity to fit the project context and representing the associated process activity for each project plan task, helps reducing the gap between process and project
-
-Applicability
+**Applicability:**
 	This operation applies to the situation in which you want to instantiate an activity of the software process, but in the context of the software project, the task to be created must have the different name. In this situation, the foreseen activity meets the needs in its purpose, however the task name must reflect more specifically what will be accomplished, being necessary to define a different name of the associated process activity. This operation creates a task in the project plan with the task name different from the process activity name, and records the activity of the reference process.
 
-Participants
+**Participants:**
 	Activity: Software process activity defined for the project and 
 	Task: Project task present in the project plan.
 
-Relationship 
+**Relationship:**
 	One to one between Activity and Task.
 
-Pseudocode
-function task.createLink (iteration: Iteration, instance: Instance, 
-project: Project, processActivity: Activity, task_name: String)
-begin
-    self.iteration = iteration
-    self.instance = instance
-    self.project = project
-    self.processActivity = processActivity
-    self.name = task_name
-    self.defineTask(task_description, task_status, task_startDateForeseen, 
-    task_startDate, task_endtDateForeseen, task_endDate)
+**Pseudocode:**
 
-    return task
-end
+`function task.createLink (iteration: Iteration, instance: Instance, project: Project, processActivity: Activity, task_name: String)`
 
-Example
-SIGA-EPCT Project
-Figure 3. Example of Rename  Operation
+`begin`
 
-2.1.4 Case Operation 
+    `self.iteration = iteration`
+
+    `self.instance = instance`
+
+    `self.project = project`
+
+    `self.processActivity = processActivity`
+
+    `self.name = task_name`
+
+    `self.defineTask(task_description, task_status, task_startDateForeseen, task_startDate, task_endtDateForeseen, task_endDate)`
+
+    `return task`
+
+`end`
+
+2.4 Case Operation 
 
 Name
 	Case
