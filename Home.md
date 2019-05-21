@@ -196,301 +196,317 @@ Each operation is described in detail in the following subsections.
 
 `end`
 
-2.4 Case Operation 
+**2.4 Case Operation **
 
-Name
+**Name:**
 	Case
 
-Operation
+**Operation:**
 	task.createCase(instance: Instance, project: Project, process_activities: Array)
 
-Description
+**Description:**
 	Establishes a link between each activity of a process instance and the tasks in the project plan. Each task name must be more detailed than the activity name. All the tasks will be associated to an instance of the process.
 
-Motivation
+**Motivation:**
 	The software process prescribes a set of activities that must be instantiated in the context of a software project. Creating tasks, with the most detailed activity name, for each activity foreseen in a given process instance, and representing the associated process activity for each project plan task, helps reducing the gap between process and project..
 
-Applicability
+**Applicability:**
 	 This operation applies to the situation in which you want to instantiate all activities foreseen for a given instance of the software process. In this situation, the foreseen activity meets the needs in their purposes. This operation creates a task in the project plan, for each activity foreseen in the process instance, and records the defined process activity.
 
-Participants
+**Participants:**
 	Activity: Software process activity defined for the project and 
 	Task: Project task present in the project plan.
 
-Relationship 
+**Relationship:** 
 	One to one between Activity and Task.
 
-Pseudocode
-function create_case (instance: Instance, project: Project, process_activities: Array)
-begin
-      for each activity in process_activities
-      begin
-         self.instance = instance
-         self.project = project
-         self.process_activity = process_activity
-         self.iteration = read_iteration()
-         self.name = process_activity.name + read_task_name_detail()
-         self.defineTask(task_description, task_status, task_startDateForeseen, 
-            task_startDate, task_endtDateForeseen, task_endDate)
-         return task
-     
-end
+Pseudocode:
+`function create_case (instance: Instance, project: Project, process_activities: Array)`
 
+`begin`
 
-Example
-	SIGA-EPCT Project
+      `for each activity in process_activities`
 
-Figure 4. Example of Case Operation 
+      `begin`
 
-2.1.5 Split Operation 
+         `self.instance = instance`
 
-Name
+         `self.project = project`
+
+         `self.process_activity = process_activity`
+
+         `self.iteration = read_iteration()`
+
+         `self.name = process_activity.name + read_task_name_detail()`
+
+         `self.defineTask(task_description, task_status, task_startDateForeseen, task_startDate, task_endtDateForeseen, task_endDate)`
+
+         `return task`
+     `end`
+`end`
+
+**2.5 Split Operation **
+
+**Name:**
 	Split
 
-Operation
+**Operation:**
 	task.createSplit(iteration: Iteration, instance: Instance, project: Project, 	processActivity: Activity, task_name: String)
 
-Description
+**Description:**
 	Establishes a link between a process activity and two or more tasks in the project plan. The task name must be different from the associated process activity name.
 
-Motivation
+**Motivation:**
 	The activities foreseen in the software process can be defined at a high level, but in instantiation, it may be necessary to create two or more tasks in the project plan, in the same iteration. Creating tasks, with the most appropriate name for the software project context, and representing the associated process activity for each project plan task, helps reducing the gap between process and project. 
 
-Applicability
+**Applicability:**
 	This operation applies to the situation in which you want to create two or more tasks in the project plan, in the same iteration, arising from a single activity foreseen in the defined software process. In this situation, the foreseen activity meets the needs in its description and purpose, but the high level of definition of it and the context of the project, imply the creation of more specific tasks. This operation creates two or more tasks in the project plan, in the same iteration, and records the activity of the reference process in each task created.
 
-Participants
+**Participants:**
 	Activity: Software process activity defined for the project and 
 	Task: Project task present in the project plan.
 
-Relationship 
+**Relationship:** 
 	One to many between Activity and Task.
 
-Pseudocode
-function create_split (instance: Instance, iteration: Iteration, project: Project, process_activity: Activity, task_name: String)
-begin
-      while
-      begin
-          self.instance = instance
-          self.iteration = iteration
-          self.project = project
-          self.process_activity = process_activity
-          self.name = task_name
-          self.defineTask(task_description, task_status,  task_startDateForeseen, 
-            task_startDate, task_endtDateForeseen, task_endDate)
-          return task
-      end
-end 
+**Pseudocode:**
+`function create_split (instance: Instance, iteration: Iteration, project: Project, process_activity: Activity, task_name: String)`
+
+`begin`
+      `while`
+
+      `begin`
+
+          `self.instance = instance`
+
+          `self.iteration = iteration`
+
+          `self.project = project`
+
+          `self.process_activity = process_activity`
+
+          `self.name = task_name`
+
+          `self.defineTask(task_description, task_status,  task_startDateForeseen, task_startDate, task_endtDateForeseen, task_endDate)`
+
+          `return task`
+
+      `end`
+
+`end `
 
 
-Example
-	SIGA-EPCT Project
-Figure 5. Example of Split Operation
+**2.6 Split Iteration Operation**
 
-2.1.6 Split Iteration Operation
-
-Name
+**Name:**
 	Split Iteration
 
-Operation
+**Operation:**
 	task.createSplit(iteration: Iteration, instance: Instance, project: Project, 	processActivity: Activity, task_name: String)
 
-Description
+**Description:**
 	Establishes a link between a process activity and two or more tasks in the project plan and distribute them across multiple iterations. This operation applies to the situation in which you want to create  two or more tasks in the project plan to one activity foreseen in the defined software process distributed across multiple iterations.
 
-Motivation
+**Motivation:**
 	The activities foreseen in the software process can be defined at a high level, but in instantiation, it may be necessary to create two or more tasks in the project plan, in the different iterations. Creating tasks, with the most appropriate name for the software project context, and representing the associated process activity for each project plan task, helps reducing the gap between process and project. 
 
-Applicability
+**Applicability:**
 	This operation applies to the situation in which you want to create two or more tasks in the project plan, in the different iterations, arising from a single activity foreseen in the defined software process. In this situation, the foreseen activity meets the needs in its description and purpose, but the high level of definition of it and the context of the project, imply the creation of more specific tasks. This operation creates two or more tasks in the project plan, in the different iterations, and records the activity of the reference process in each task created.. 
 
-Participants
+**Participants:**
 	Activity: Software process activity defined for the project and 
 	Task: Project task present in the project plan.
 
-Relationship 
+**Relationship:** 
 	One to many between Activity and Task.
 
-Pseudocode
+**Pseudocode:**
 
-function createSplitIteration (instance: Instance, iteration: Iteration, project: Project process_activity: Activity, task_name: String)
-begin
-      while
-      begin
-          self.iteration = read_iteration()
-          self.instance = instance
-          self.project = project
-          self.process_activity = process_activity
-          self.name = task_name
-          self.defineTask(task_description, task_status,  task_startDateForeseen, 
-    task_startDate, task_endtDateForeseen, , task_endDate)
-          return task
-      end
-end
+`function createSplitIteration (instance: Instance, iteration: Iteration, project: Project process_activity: Activity, task_name: String)`
 
-Example
-	SIGA-EPCT Project
-Figure 6. Example of Split Iteration  Operation
+`begin`
 
-2.1.7 Merge Operation
+      `while`
 
-Name
+      `begin`
+
+          `self.iteration = read_iteration()`
+
+          `self.instance = instance`
+
+          `self.project = project`
+
+          `self.process_activity = process_activity`
+
+          `self.name = task_name`
+
+          `self.defineTask(task_description, task_status,  task_startDateForeseen, task_startDate, task_endtDateForeseen, , task_endDate)`
+
+          `return task`
+      `end`
+
+`end`
+
+**2.7 Merge Operation**
+
+**Name:**
 	Merge 
 
-Operation
+**Operation:**
 	task.createMerge(iteration: Iteration, instance: Instance, project: Project, process_activities: Array, task_name: String)
 
-Description
+**Description:**
 	Merges two or more process activities into a single task in the project plan and establishes a link between them.
 
-Motivation
+**Motivation:**
 	The activities foreseen in the software process can be defined at a low level, but in instantiation, it may be necessary to merge them into one task in the project plan. Creating a single task with a different name from associated activities,  in order to fit the context of the project, and representing the associated process activities to project plan task, helps reducing the gap between process and project. 
 
-Applicability
+**Applicability:**
 	This operation applies to the situation in which you want to create a task in the project plan for two or more activities foreseen in the defined software process. In this situation, the foreseen activities meet the needs in its description and purpose, but for the context of the software project a single task must be created. This operation creates a task in the project plan with the most appropriate name for the software project context, and records the activities of the reference process
 
-Participants
+**Participants:**
 	Activity: Software process activity defined for the project.
 	Task: Project task present in the project plan.
 
-Relationship 
+**Relationship:**
 	Many to one between Activity and Task
 
-Pseudocode
+**Pseudocode:**
 
-function createMerge(iteration: Iteration, instance: Instance, project: Project, process_activities: Array, task_name: String)
-begin
-      self.instance = instance
-      self.iteration = iteration
-      self.project = project
-      self.process_activities = process_activities
-      self.name = task_name
-      self.defineTask(task_description, task_status,  task_startDateForeseen, 
-    task_startDate, task_endtDateForeseen, , task_endDate)  
-      return task
-end
+`function createMerge(iteration: Iteration, instance: Instance, project: Project, process_activities: Array, task_name: String)`
 
-Example
-	SIGA-EPCT Project
+`begin`
 
-Figure 7. Example of Merge Operation
+      `self.instance = instance`
 
-2.1.8 Add Operation
+      `self.iteration = iteration`
 
-Name
+      `self.project = project`
+
+      `self.process_activities = process_activities`
+
+      `self.name = task_name`
+
+      `self.defineTask(task_description, task_status,  task_startDateForeseen, task_startDate, task_endtDateForeseen, task_endDate)`
+
+      `return task`
+
+`end`
+
+**2.8 Add Operation**
+
+**Name:**
 	Add 
 
-Operation
+**Operation:**
 	task.createAdd(iteration: Iteration, instance: Instance, project: Project, 	task_name: String)
 
-Description
+**Description:**
 	A task in the project plan has no corresponding activity in the process model. 
 
 
-Motivation
+**Motivation:**
 	The activities foreseen in the software process do not meet the needs of a project plan task. A task is created and does not have the associated process activity representation.
 
-Applicability
+**Applicability:**
 	This operation applies to the situation in which no software process activity meets the task in the project plan. In this situation, no foreseen activity meets the needs in its description and purpose, being necessary to create a task in the project plan without associated process activity. This operation creates a task in the project plan, and no records the activity of the reference process.
 
-Participants
+**Participants:**
 	Task: Project task present in the project plan.
 
-Relationship 
+**Relationship:** 
 	Not applicable.
 
-Pseudocode
-function task.createAdd(iteration: Iteration, instance: Instance, 
-project: Project,, task_name: String)
-begin
-      self.iteration = iteration
-      self.instance = instance
-      self.project = project
-      self.process_activity = NULL
-      self.name = task_name
-      self.defineTask(task_description, task_status,  task_startDateForeseen, 
-    task_startDate, task_endtDateForeseen, , task_endDate)
-      return task
-end
+**Pseudocode**
+`function task.createAdd(iteration: Iteration, instance: Instance, project: Project,, task_name: String)`
 
+`begin`
 
+      `self.iteration = iteration`
 
-Example
-SIGA-EPCT Project
-Figure 8. Example of Add  Operation
+      `self.instance = instance`
 
-2.1.9 Remove Operation
+      `self.project = project`
 
-Name
+      `self.process_activity = NULL`
+
+      `self.name = task_name`
+
+      `self.defineTask(task_description, task_status,  task_startDateForeseen, task_startDate, task_endtDateForeseen, task_endDate)`
+
+      `return task`
+
+`end`
+
+**2.9 Remove Operation**
+
+**Name:**
 	Remove 
 
-Operation
+**Operation:**
 	task.remove(processActivity)
 
-Description
+**Description:**
 	A task in the project model has no corresponding activity in the project plan.
 
-Motivation
+**Motivation:**
 	The activities foreseen in the software process may not be instantiated in the software project. No task is associated with foreseen activities.
 
-Applicability
+**Applicability:**
 	This operation applies to the situation in which you do not intend to create tasks for a given activity foreseen in the software process. In this situation, the foreseen activity not meets the needs in its description and purpose, and is not associated with tasks in the project plan.
 
-Participants
+**Participants:**
 	Activity: Software process activity defined for the project.
 
-Relationship 
+**Relationship:** 
 	Not applicable.
 
-Pseudocode
+**Pseudocode:**
 	Not applicable.
 
-Example
-SIGA-EPCT Project
-	
-Figure 10. Example of Remove Operation
-2.1.10 Link Artifact Operation
+**2.10 Link Artifact Operation**
 
-Name
+**Name:**
 	Link Artifact
 
-Operation
+**Operation:**
 	task.createLinkArtifact(artifact: Artifact, project: Project, processActivity: Activity)
 
-Description
+**Description:**
 	Establishes a link between an artifact associated with a process activity and an artifact produced by a task of the project plan. The artifact produced by a task must have the same type as the artifact associated process activity.
 
-Participants
+**Participants:**
 	Artifact: Artifact associated with a defined  software process activity for the project
 	TaskArtifact: Artifact associated with a project task present in the project plan
 
-Relationship 
+**Relationship: **
 	One to onte between Artifact e TaskArtifact.
 
-Pseudocode
+**Pseudocode:**
 	Not applicable.
 
-2.1.11 Link Role  Operation
+**2.11. Link Role  Operation**
 
-Nome
+**Name:**
 	Link Role 
 
-Operation
+**Operation:**
 	task.createLinkRole(role:  Role, project: Project,  processActivity: Activity)
 
-Description
+**Description:**
 	Establishes a link between an role associated with a process activity and an actor responsible by a task of the project plan.
 
-Participants
+**Participants:**
 	Role: Role responsible for the activity of the software process defined for the project.
 	TaskActor: Actor responsible for a project task present in the project plan
 
-Relationship 
+**Relationship:**
 	One to one between Role and TaskActor.
 
-Pseudocode
+**Pseudocode:**
 	Not applicable.
 
 
 References
 
+GAMMA, Erich. Design patterns: elements of reusable object-oriented software. Pearson Education India, 1995. 
