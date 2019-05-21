@@ -482,7 +482,7 @@ Each operation is described in detail in the following subsections.
 	Artifact: Artifact associated with a defined  software process activity for the project
 	TaskArtifact: Artifact associated with a project task present in the project plan
 
-**Relationship: **
+**Relationship:**
 	One to onte between Artifact e TaskArtifact.
 
 **Pseudocode:**
