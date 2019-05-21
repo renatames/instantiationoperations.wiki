@@ -1,4 +1,4 @@
-Instantiation Operations
+**Instantiation Operations**
 
 Software development organizations continually seek to improve their software development and maintenance processes, since the latter are directly related to the quality of the resulting software products. Software processes are also considered important players for the software development industry, as they orchestrate activities, people and information involved in software development. Using software processes to support software development, involves instantiating concepts from the software process domain into concepts of the software project domain. In this sense, process instantiation bridges the gap between software process and software project, and, if not executed with proper assistance, may increase the distance between them, making it difficult to reconcile them. This technical report introduces a set of instantiation operations such as link, split, and merge, that allow to explicitly map software project and process elements. Instantiation operations aim to foster a smooth transition between process and project, by means of a tracing mechanism that allows the reconciliation of both perspectives. The tracing mechanism creates links between the process and project perspectives, through a structure mapping structure between the elements used to model the software process and the elements used to execute the software projects, reducing the distance between them. In this way, this mapping supports the extraction of knowledge about the processes from the event logs generated during the software development projects.
 
@@ -150,7 +150,7 @@ Each operation is described in detail in the following subsections.
 
 `end`
 
-**2.3 Rename Operation**
+**2.3. Rename Operation**
 
 **Name:**
 	Rename
@@ -196,7 +196,7 @@ Each operation is described in detail in the following subsections.
 
 `end`
 
-**2.4 Case Operation **
+**2.4. Case Operation**
 
 **Name:**
 	Case
@@ -220,7 +220,8 @@ Each operation is described in detail in the following subsections.
 **Relationship:** 
 	One to one between Activity and Task.
 
-Pseudocode:
+**Pseudocode:**
+
 `function create_case (instance: Instance, project: Project, process_activities: Array)`
 
 `begin`
@@ -245,7 +246,7 @@ Pseudocode:
      `end`
 `end`
 
-**2.5 Split Operation **
+**2.5. Split Operation**
 
 **Name:**
 	Split
@@ -270,6 +271,7 @@ Pseudocode:
 	One to many between Activity and Task.
 
 **Pseudocode:**
+
 `function create_split (instance: Instance, iteration: Iteration, project: Project, process_activity: Activity, task_name: String)`
 
 `begin`
@@ -340,14 +342,14 @@ Pseudocode:
 
           `self.name = task_name`
 
-          `self.defineTask(task_description, task_status,  task_startDateForeseen, task_startDate, task_endtDateForeseen, , task_endDate)`
+          `self.defineTask(task_description, task_status,  task_startDateForeseen, task_startDate, task_endtDateForeseen, task_endDate)`
 
           `return task`
       `end`
 
 `end`
 
-**2.7 Merge Operation**
+**2.7. Merge Operation**
 
 **Name:**
 	Merge 
@@ -393,7 +395,7 @@ Pseudocode:
 
 `end`
 
-**2.8 Add Operation**
+**2.8. Add Operation**
 
 **Name:**
 	Add 
@@ -418,6 +420,7 @@ Pseudocode:
 	Not applicable.
 
 **Pseudocode**
+
 `function task.createAdd(iteration: Iteration, instance: Instance, project: Project,, task_name: String)`
 
 `begin`
@@ -438,7 +441,7 @@ Pseudocode:
 
 `end`
 
-**2.9 Remove Operation**
+**2.9. Remove Operation**
 
 **Name:**
 	Remove 
@@ -464,7 +467,7 @@ Pseudocode:
 **Pseudocode:**
 	Not applicable.
 
-**2.10 Link Artifact Operation**
+**2.10. Link Artifact Operation**
 
 **Name:**
 	Link Artifact
@@ -507,6 +510,10 @@ Pseudocode:
 	Not applicable.
 
 
-References
+**3. Final Considerations**
+
+The proposed instantiation operations implement mechanisms that allow elements of the defined software process to be explicit during instantiation and execution. The application of instantiation operations establishes a link between a project plan (software project) and process models (software process). The result of the established mapping has information that allows checking the conformance between the software process and software project.
+
+**References**
 
 GAMMA, Erich. Design patterns: elements of reusable object-oriented software. Pearson Education India, 1995. 
